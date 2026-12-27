@@ -124,6 +124,7 @@ export async function launchShiprocketFastrrCheckout(
       const immediate = getAddToCart();
       if (typeof immediate === "function") {
         options?.onBeforeOpen?.();
+        window.dispatchEvent(new Event("pc:fastrr-open"));
         immediate(new MouseEvent("click"), data.token, {
           fallbackUrl,
           isInitiatedFromApp: true,
@@ -149,6 +150,7 @@ export async function launchShiprocketFastrrCheckout(
       const afterWait = getAddToCart();
       if (ready && typeof afterWait === "function") {
         options?.onBeforeOpen?.();
+        window.dispatchEvent(new Event("pc:fastrr-open"));
         afterWait(new MouseEvent("click"), data.token, {
           fallbackUrl,
           isInitiatedFromApp: true,

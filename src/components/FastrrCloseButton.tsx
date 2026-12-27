@@ -65,6 +65,7 @@ export function closeFastrrOverlay() {
   document.body.style.overflow = "";
   document.documentElement.style.overflow = "";
   document.body.classList.remove("headless-open", "overflow-hidden");
+  window.dispatchEvent(new Event("pc:fastrr-close"));
 }
 
 export function FastrrCloseButton() {
@@ -82,37 +83,54 @@ export function FastrrCloseButton() {
   }, []);
 
   useEffect(() => {
-    const check = () => {
-      const visible = isAnyFastrrVisible();
-      setOpen(visible);
-      // Always move portal to the very end of <body> so it paints ABOVE Shiprocket's backdrop
-      if (visible && portalEl && document.body.lastElementChild !== portalEl) {
+    const onOpen = () => {
+      setOpen(true);
+      if (portalEl && document.body.lastElementChild !== portalEl) {
         document.body.appendChild(portalEl);
       }
     };
-    check();
 
-    const observer = new MutationObserver(check);
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["style", "class"],
-    });
+    const onClose = () => {
+      setOpen(false);
+    };
+
+    window.addEventListener("pc:fastrr-open", onOpen);
+    window.addEventListener("pc:fastrr-close", onClose);
 
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isAnyFastrrVisible()) {
-        closeFastrrOverlay();
-        setOpen(false);
+      if (e.key === "Escape") {
+        setOpen((prev) => {
+          if (prev) closeFastrrOverlay();
+          return false;
+        });
       }
     };
     window.addEventListener("keydown", onKey);
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener("pc:fastrr-open", onOpen);
+      window.removeEventListener("pc:fastrr-close", onClose);
       window.removeEventListener("keydown", onKey);
     };
   }, [portalEl]);
+
+  // Keep portal above Fastrr whenever open
+  useEffect(() => {
+    if (!open || !portalEl) return;
+    const keepOnTop = () => {
+      if (document.body.lastElementChild !== portalEl) {
+        document.body.appendChild(portalEl);
+      }
+      if (!isAnyFastrrVisible()) {
+        // Check again briefly in case iframe is still animating in
+        return;
+      }
+    };
+    keepOnTop();
+    const observer = new MutationObserver(keepOnTop);
+    observer.observe(document.body, { childList: true });
+    return () => observer.disconnect();
+  }, [open, portalEl]);
 
   if (!open || !portalEl) return null;
 
