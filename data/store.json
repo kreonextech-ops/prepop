@@ -1,0 +1,1364 @@
+{
+  "products": [
+    {
+      "id": 100001,
+      "slug": "peri-peri",
+      "title": "PERI PERI",
+      "body_html": "<p>Sun-ripened red chillies, aromatic dried garlic, and authentic African peri-peri zest slow-tossed over jumbo handpicked foxnuts. A bold kick that explodes with every crunch.</p>",
+      "vendor": "Pop Culture",
+      "product_type": "Roasted Foxnuts",
+      "handle": "peri-peri",
+      "tags": "makhana, foxnuts, peri-peri, healthy snacks",
+      "status": "active",
+      "image": "/packets/peri-peri.png",
+      "badge": "🌶️ PERI PERI",
+      "emoji": "🌶️",
+      "tagline": "Fiery, Tangy & Irresistibly Crunchy",
+      "themeColor": "#D73B3A",
+      "accentBg": "#ED0006",
+      "isCombo": false,
+      "collectionIds": [
+        200001
+      ],
+      "options": [
+        {
+          "name": "Pack Size",
+          "values": [
+            "1 Pouch (55g)",
+            "Pack of 3 (165g)",
+            "Pack of 6 (330g)"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 10000101,
+          "title": "1 Pouch (55g)",
+          "price": "149.00",
+          "compare_at_price": "149.00",
+          "sku": "PC-PERIPERI-1PK",
+          "quantity": 150,
+          "grams": 55,
+          "weight": 55,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "1 Pouch (55g)"
+          },
+          "image": "/packets/peri peri.svg",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        },
+        {
+          "id": 10000102,
+          "title": "Pack of 3 (165g)",
+          "price": "447.00",
+          "compare_at_price": "447.00",
+          "sku": "PC-PERIPERI-3PK",
+          "quantity": 100,
+          "grams": 165,
+          "weight": 165,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 3 (165g)"
+          },
+          "image": "/packets/peri peri.svg",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        },
+        {
+          "id": 10000103,
+          "title": "Pack of 6 (330g)",
+          "price": "894.00",
+          "compare_at_price": "894.00",
+          "sku": "PC-PERIPERI-6PK",
+          "quantity": 80,
+          "grams": 330,
+          "weight": 330,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 6 (330g)"
+          },
+          "image": "/packets/peri peri.svg",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-01-15T10:00:00.000Z",
+      "updated_at": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": 100002,
+      "slug": "cheddar-cheese",
+      "title": "CHEDDAR CHEESE",
+      "body_html": "<p>A velvety cloud of slow-aged golden cheddar dust melted over fluffy, crunchy lotus pops. Rich, savory, and indulgently cheesy without the greasy guilt.</p>",
+      "vendor": "Pop Culture",
+      "product_type": "Roasted Foxnuts",
+      "handle": "cheddar-cheese",
+      "tags": "makhana, foxnuts, cheddar-cheese, healthy snacks",
+      "status": "active",
+      "image": "/packets/cheddar-cheese.png",
+      "badge": "🧀 CHEDDAR CHEESE",
+      "emoji": "🧀",
+      "tagline": "Rich, Melty & Velvety Golden Crunch",
+      "themeColor": "#FAC537",
+      "accentBg": "#F79E1B",
+      "isCombo": false,
+      "collectionIds": [
+        200001
+      ],
+      "options": [
+        {
+          "name": "Pack Size",
+          "values": [
+            "1 Pouch (55g)",
+            "Pack of 3 (165g)",
+            "Pack of 6 (330g)"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 10000201,
+          "title": "1 Pouch (55g)",
+          "price": "149.00",
+          "compare_at_price": "149.00",
+          "sku": "PC-CHEDDAR-1PK",
+          "quantity": 150,
+          "grams": 55,
+          "weight": 55,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "1 Pouch (55g)"
+          },
+          "image": "/packets/cheese.svg",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        },
+        {
+          "id": 10000202,
+          "title": "Pack of 3 (165g)",
+          "price": "447.00",
+          "compare_at_price": "447.00",
+          "sku": "PC-CHEDDAR-3PK",
+          "quantity": 100,
+          "grams": 165,
+          "weight": 165,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 3 (165g)"
+          },
+          "image": "/packets/cheese.svg",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        },
+        {
+          "id": 10000203,
+          "title": "Pack of 6 (330g)",
+          "price": "894.00",
+          "compare_at_price": "894.00",
+          "sku": "PC-CHEDDAR-6PK",
+          "quantity": 80,
+          "grams": 330,
+          "weight": 330,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 6 (330g)"
+          },
+          "image": "/packets/cheese.svg",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-01-15T10:00:00.000Z",
+      "updated_at": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": 100007,
+      "slug": "pink-salt",
+      "title": "HIMALAYAN PINK SALT",
+      "body_html": "<p>Handpicked jumbo foxnuts slow-roasted in rice bran & olive oil and dusted with pure Himalayan pink rock salt. Clean, mineral-rich crunch made for everyday snacking.</p>",
+      "vendor": "Pop Culture",
+      "product_type": "Roasted Foxnuts",
+      "handle": "pink-salt",
+      "tags": "makhana, foxnuts, pink-salt, healthy snacks",
+      "status": "active",
+      "image": "/packets/himalayan-salt.png",
+      "badge": "🧂 PINK SALT",
+      "emoji": "🧂",
+      "tagline": "Crisp, Mineral-Rich & Effortlessly Savoury",
+      "themeColor": "#E1366C",
+      "accentBg": "#E1366C",
+      "isCombo": false,
+      "collectionIds": [
+        200001
+      ],
+      "options": [
+        {
+          "name": "Pack Size",
+          "values": [
+            "1 Pouch (55g)",
+            "Pack of 3 (165g)",
+            "Pack of 6 (330g)"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 10000701,
+          "title": "1 Pouch (55g)",
+          "price": "149.00",
+          "compare_at_price": "149.00",
+          "sku": "PC-PINKSALT-1PK",
+          "quantity": 150,
+          "grams": 55,
+          "weight": 55,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "1 Pouch (55g)"
+          },
+          "image": "/packets/pink-salt-pouch.png",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        },
+        {
+          "id": 10000702,
+          "title": "Pack of 3 (165g)",
+          "price": "447.00",
+          "compare_at_price": "447.00",
+          "sku": "PC-PINKSALT-3PK",
+          "quantity": 100,
+          "grams": 165,
+          "weight": 165,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 3 (165g)"
+          },
+          "image": "/packets/pink-salt-pouch.png",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        },
+        {
+          "id": 10000703,
+          "title": "Pack of 6 (330g)",
+          "price": "894.00",
+          "compare_at_price": "894.00",
+          "sku": "PC-PINKSALT-6PK",
+          "quantity": 80,
+          "grams": 330,
+          "weight": 330,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 6 (330g)"
+          },
+          "image": "/packets/pink-salt-pouch.png",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-01-15T10:00:00.000Z",
+      "updated_at": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": 100003,
+      "slug": "raw-makhana",
+      "title": "RAW MAKHANA",
+      "body_html": "<p>Handpicked jumbo graded lotus pops slow-roasted to golden perfection with a delicate whisper of rock salt. Pure, unadulterated crunch that pairs with every lifestyle.</p>",
+      "vendor": "Pop Culture",
+      "product_type": "Roasted Foxnuts",
+      "handle": "raw-makhana",
+      "tags": "makhana, foxnuts, raw-makhana, healthy snacks",
+      "status": "active",
+      "image": "/packets/raw-makhana-pouch.png",
+      "badge": "🌱 RAW MAKHANA",
+      "emoji": "🌱",
+      "tagline": "100% Pure, Lightly Roasted & Naturally Crisp",
+      "themeColor": "#3CA837",
+      "accentBg": "#3CA837",
+      "isCombo": false,
+      "collectionIds": [
+        200001
+      ],
+      "options": [
+        {
+          "name": "Pack Size",
+          "values": [
+            "1 Pouch (250g)",
+            "Pack of 3 (750g)",
+            "Pack of 6 (1.5kg)"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 10000301,
+          "title": "1 Pouch (250g)",
+          "price": "449.00",
+          "compare_at_price": "449.00",
+          "sku": "PC-PLAIN-1PK",
+          "quantity": 150,
+          "grams": 250,
+          "weight": 250,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "1 Pouch (250g)"
+          },
+          "image": "/packets/raw-makhana-pouch.png",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        },
+        {
+          "id": 10000302,
+          "title": "Pack of 3 (750g)",
+          "price": "1347.00",
+          "compare_at_price": "1347.00",
+          "sku": "PC-PLAIN-3PK",
+          "quantity": 100,
+          "grams": 750,
+          "weight": 750,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 3 (750g)"
+          },
+          "image": "/packets/raw-makhana-pouch.png",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        },
+        {
+          "id": 10000303,
+          "title": "Pack of 6 (1.5kg)",
+          "price": "2394.00",
+          "compare_at_price": "2394.00",
+          "sku": "PC-PLAIN-6PK",
+          "quantity": 80,
+          "grams": 1500,
+          "weight": 1500,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 6 (1.5kg)"
+          },
+          "image": "/packets/raw-makhana-pouch.png",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-01-15T10:00:00.000Z",
+      "updated_at": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": 100008,
+      "slug": "cream-and-onion",
+      "title": "CREAM & ONION",
+      "body_html": "<p>A velvety swirl of rich sour cream, sweet white onion powder, and garden parsley gently dusted over slow-roasted jumbo lotus pops.</p>",
+      "vendor": "Pop Culture",
+      "product_type": "Roasted Foxnuts",
+      "handle": "cream-and-onion",
+      "tags": "makhana, foxnuts, cream-and-onion, healthy snacks",
+      "status": "active",
+      "image": "/packets/cream-n-onion.png",
+      "badge": "🧅 CREAM & ONION",
+      "emoji": "🧅",
+      "tagline": "Smooth, Tangy & Irresistibly Creamy",
+      "themeColor": "#8B1E3F",
+      "accentBg": "#9E1B42",
+      "isCombo": false,
+      "packCountText": "1 × 55g Pouch",
+      "ingredients": "Foxnut (Makhana) , Edible Vegetable Oil (Rice Bran Oil, Olive Oil), Sour Cream & Onion Seasoning...",
+      "allergen": "CONTAINS MILK. MAY CONTAIN NUTS.",
+      "collectionIds": [
+        200001
+      ],
+      "options": [
+        {
+          "name": "Pack Size",
+          "values": [
+            "1 Pouch (55g)",
+            "Pack of 3 (165g)",
+            "Pack of 6 (330g)"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 10000801,
+          "title": "1 Pouch (55g)",
+          "price": "149.00",
+          "compare_at_price": "149.00",
+          "sku": "PC-CO-55G",
+          "quantity": 200,
+          "grams": 55,
+          "weight": 0.055,
+          "weight_unit": "kg",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "1 Pouch (55g)"
+          },
+          "image": "/packets/cream-n-onion.png",
+          "created_at": "2026-11-23T05:47:16.877Z",
+          "updated_at": "2026-11-23T05:47:16.877Z"
+        },
+        {
+          "id": 10000802,
+          "title": "Pack of 3 (165g)",
+          "price": "447.00",
+          "compare_at_price": "447.00",
+          "sku": "PC-CO-3P",
+          "quantity": 150,
+          "grams": 165,
+          "weight": 0.165,
+          "weight_unit": "kg",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 3 (165g)"
+          },
+          "image": "/packets/cream-n-onion.png",
+          "created_at": "2026-11-23T05:47:16.877Z",
+          "updated_at": "2026-11-23T05:47:16.877Z"
+        },
+        {
+          "id": 10000803,
+          "title": "Pack of 6 (330g)",
+          "price": "894.00",
+          "compare_at_price": "894.00",
+          "sku": "PC-CO-6P",
+          "quantity": 100,
+          "grams": 330,
+          "weight": 0.33,
+          "weight_unit": "kg",
+          "taxable": true,
+          "option_values": {
+            "Pack Size": "Pack of 6 (330g)"
+          },
+          "image": "/packets/cream-n-onion.png",
+          "created_at": "2026-11-23T05:47:16.877Z",
+          "updated_at": "2026-11-23T05:47:16.877Z"
+        }
+      ],
+      "created_at": "2026-11-23T05:47:16.877Z",
+      "updated_at": "2026-11-23T05:47:16.877Z"
+    },
+    {
+      "id": 100004,
+      "slug": "trio-variety-pack",
+      "title": "ULTIMATE TRIO VARIETY PACK",
+      "body_html": "<p>Can’t pick just one? Taste all three signature Pop Culture flavours in one exciting box. The perfect crunch discovery kit!</p>",
+      "vendor": "Pop Culture",
+      "product_type": "Combo Box",
+      "handle": "trio-variety-pack",
+      "tags": "combo, variety pack, makhana, trio-variety-pack",
+      "status": "active",
+      "image": "/packets/peri-peri.png",
+      "secondaryImage": "/packets/cheddar-cheese.png",
+      "badge": "🎁 TRIO PACK (3 PACKS)",
+      "emoji": "🎁",
+      "tagline": "1 × Peri Peri + 1 × Cheddar Cheese + 1 × Raw Makhana",
+      "themeColor": "#D73B3A",
+      "accentBg": "#ED0006",
+      "isCombo": true,
+      "includedFlavours": [
+        "1 × Peri Peri Punch (20g)",
+        "1 × Cheddar Cheese Melt (20g)",
+        "1 × Raw Roasted Makhana (20g)"
+      ],
+      "packCountText": "3 × 20g Pouches (60g)",
+      "collectionIds": [
+        200002
+      ],
+      "options": [
+        {
+          "name": "Bundle",
+          "values": [
+            "3 × 20g Pouches (60g)"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 10000401,
+          "title": "3 × 55g Pouches (165g)",
+          "price": "447.00",
+          "compare_at_price": "447.00",
+          "sku": "PC-COMBO-TRIO",
+          "quantity": 75,
+          "grams": 165,
+          "weight": 165,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Bundle": "3 × 20g Pouches (60g)"
+          },
+          "image": "/packets/peri peri.svg",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-01-15T10:00:00.000Z",
+      "updated_at": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": 100005,
+      "slug": "party-crunch-box",
+      "title": "PARTY CRUNCH BUNDLE",
+      "body_html": "<p>Stock up for movie nights, late-night gaming, and guilt-free couch munching. Double the crunch for the whole crew.</p>",
+      "vendor": "Pop Culture",
+      "product_type": "Combo Box",
+      "handle": "party-crunch-box",
+      "tags": "combo, variety pack, makhana, party-crunch-box",
+      "status": "active",
+      "image": "/packets/cheddar-cheese.png",
+      "secondaryImage": "/packets/peri-peri.png",
+      "badge": "🎉 PARTY PACK (6 PACKS)",
+      "emoji": "🎉",
+      "tagline": "2 × Peri Peri + 2 × Cheddar Cheese + 2 × Raw Makhana",
+      "themeColor": "#FAC537",
+      "accentBg": "#F79E1B",
+      "isCombo": true,
+      "includedFlavours": [
+        "2 × Peri Peri Punch (20g)",
+        "2 × Cheddar Cheese Melt (20g)",
+        "2 × Raw Roasted Makhana (20g)"
+      ],
+      "packCountText": "6 × 20g Pouches (120g)",
+      "collectionIds": [
+        200002
+      ],
+      "options": [
+        {
+          "name": "Bundle",
+          "values": [
+            "6 × 20g Pouches (120g)"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 10000501,
+          "title": "6 × 55g Pouches (330g)",
+          "price": "894.00",
+          "compare_at_price": "894.00",
+          "sku": "PC-COMBO-PARTY",
+          "quantity": 75,
+          "grams": 330,
+          "weight": 330,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Bundle": "6 × 20g Pouches (120g)"
+          },
+          "image": "/packets/cheese.svg",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-01-15T10:00:00.000Z",
+      "updated_at": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": 100006,
+      "slug": "mega-muncher-stash",
+      "title": "MEGA MUNCHER 12-PACK STASH",
+      "body_html": "<p>The ultimate pantry supply for healthy homes and offices. Maximum flavour variety, bulk savings, and free express delivery.</p>",
+      "vendor": "Pop Culture",
+      "product_type": "Combo Box",
+      "handle": "mega-muncher-stash",
+      "tags": "combo, variety pack, makhana, mega-muncher-stash",
+      "status": "active",
+      "image": "/packets/himalayan-salt.png",
+      "secondaryImage": "/packets/peri-peri.png",
+      "badge": "⚡ MEGA STASH (12 PACKS)",
+      "emoji": "⚡",
+      "tagline": "4 × Peri Peri + 4 × Cheddar Cheese + 4 × Raw Makhana",
+      "themeColor": "#3CA837",
+      "accentBg": "#3CA837",
+      "isCombo": true,
+      "includedFlavours": [
+        "4 × Peri Peri Punch (20g)",
+        "4 × Cheddar Cheese Melt (20g)",
+        "4 × Raw Roasted Makhana (20g)"
+      ],
+      "packCountText": "12 × 20g Pouches (240g)",
+      "collectionIds": [
+        200002
+      ],
+      "options": [
+        {
+          "name": "Bundle",
+          "values": [
+            "12 × 20g Pouches (240g)"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "id": 10000601,
+          "title": "12 × 55g Pouches (660g)",
+          "price": "1788.00",
+          "compare_at_price": "1788.00",
+          "sku": "PC-COMBO-MEGA",
+          "quantity": 75,
+          "grams": 660,
+          "weight": 660,
+          "weight_unit": "g",
+          "taxable": true,
+          "option_values": {
+            "Bundle": "12 × 20g Pouches (240g)"
+          },
+          "image": "/packets/raw-makhana-pouch.png",
+          "created_at": "2026-01-15T10:00:00.000Z",
+          "updated_at": "2026-01-15T10:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-01-15T10:00:00.000Z",
+      "updated_at": "2026-01-15T10:00:00.000Z"
+    }
+  ],
+  "collections": [
+    {
+      "id": 200001,
+      "title": "Signature Flavours",
+      "handle": "signature-flavours",
+      "body_html": "<p>Slow-roasted jumbo foxnuts tossed in bold signature seasonings.</p>",
+      "image": "/packets/peri peri.svg",
+      "created_at": "2026-01-15T10:00:00.000Z",
+      "updated_at": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": 200002,
+      "title": "Combo Bundles",
+      "handle": "combo-bundles",
+      "body_html": "<p>Value-packed Pop Culture makhana variety boxes and party stashes.</p>",
+      "image": "/packets/cheese.svg",
+      "created_at": "2026-01-15T10:00:00.000Z",
+      "updated_at": "2026-01-15T10:00:00.000Z"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "6b312b7dbaa0bb265aa827f2",
+      "user_id": null,
+      "email": null,
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 149,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 149,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000201",
+            "quantity": 1,
+            "name": "CHEDDAR CHEESE — 1 Pouch (55g)",
+            "price": 149
+          }
+        ]
+      },
+      "redirect_url": "https://snackpopculture.com/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-12-27T15:15:08.442Z",
+      "updated_at": "2026-12-27T15:15:08.442Z"
+    },
+    {
+      "order_id": "6b312aaac174af75e095b01b",
+      "user_id": null,
+      "email": null,
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 149,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 149,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000201",
+            "quantity": 1,
+            "name": "CHEDDAR CHEESE — 1 Pouch (55g)",
+            "price": 149
+          }
+        ]
+      },
+      "redirect_url": "https://snackpopculture.com/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-12-27T15:11:37.465Z",
+      "updated_at": "2026-12-27T15:11:37.465Z"
+    },
+    {
+      "order_id": "6b31293d337da017dcfeff66",
+      "user_id": null,
+      "email": null,
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 449,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 449,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000301",
+            "quantity": 1,
+            "name": "RAW MAKHANA — 1 Pouch (250g)",
+            "price": 449
+          }
+        ]
+      },
+      "redirect_url": "https://snackpopculture.com/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-12-27T15:05:32.544Z",
+      "updated_at": "2026-12-27T15:05:32.544Z"
+    },
+    {
+      "order_id": "6b3128ab867f367216565ad8",
+      "user_id": null,
+      "email": null,
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 149,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 149,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000101",
+            "quantity": 1,
+            "name": "PERI PERI — 1 Pouch (55g)",
+            "price": 149
+          }
+        ]
+      },
+      "redirect_url": "https://snackpopculture.com/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-12-27T15:03:06.306Z",
+      "updated_at": "2026-12-27T15:03:06.306Z"
+    },
+    {
+      "order_id": "6b3128922861c3308fea506e",
+      "user_id": null,
+      "email": null,
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 449,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 449,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000301",
+            "quantity": 1,
+            "name": "RAW MAKHANA — 1 Pouch (250g)",
+            "price": 449
+          }
+        ]
+      },
+      "redirect_url": "https://snackpopculture.com/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-12-27T15:02:41.462Z",
+      "updated_at": "2026-12-27T15:02:41.462Z"
+    },
+    {
+      "order_id": "6b31286b867f367216565a8a",
+      "user_id": null,
+      "email": null,
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 449,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 449,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000301",
+            "quantity": 1,
+            "name": "RAW MAKHANA — 1 Pouch (250g)",
+            "price": 449
+          }
+        ]
+      },
+      "redirect_url": "https://snackpopculture.com/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-12-27T15:02:01.941Z",
+      "updated_at": "2026-12-27T15:02:01.941Z"
+    },
+    {
+      "order_id": "6b312864c174af75e095a94e",
+      "user_id": null,
+      "email": null,
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 449,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 449,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000301",
+            "quantity": 1,
+            "name": "RAW MAKHANA — 1 Pouch (250g)",
+            "price": 449
+          }
+        ]
+      },
+      "redirect_url": "https://snackpopculture.com/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-12-27T15:01:55.198Z",
+      "updated_at": "2026-12-27T15:01:55.198Z"
+    },
+    {
+      "order_id": "6b0c4cad8655585aa2b2b01b",
+      "user_id": "0280d58b-568a-4d25-be4e-2cffb801ef72",
+      "email": "webpopculture@gmail.com",
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 846,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 846,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "900458",
+            "quantity": 1,
+            "name": "CUSTOM 4-PACK BAG (2× Peri Peri Punch (55g Pouch), 1× Cheddar Cheese Melt (55g Pouch), 1× 100% Raw Foxnuts (250g Jumbo) (250g Jumbo Pouch))",
+            "price": 846
+          }
+        ]
+      },
+      "redirect_url": "https://snackpopculture.com/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-11-29T16:02:50.551Z",
+      "updated_at": "2026-11-29T16:02:50.551Z"
+    },
+    {
+      "order_id": "6b0c4c711ce7524903195eba",
+      "user_id": "0280d58b-568a-4d25-be4e-2cffb801ef72",
+      "email": "webpopculture@gmail.com",
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 846,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 846,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "900458",
+            "quantity": 1,
+            "name": "CUSTOM 4-PACK BAG (2× Peri Peri Punch (55g Pouch), 1× Cheddar Cheese Melt (55g Pouch), 1× 100% Raw Foxnuts (250g Jumbo) (250g Jumbo Pouch))",
+            "price": 846
+          }
+        ]
+      },
+      "redirect_url": "https://snackpopculture.com/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-11-29T16:01:49.566Z",
+      "updated_at": "2026-11-29T16:01:49.566Z"
+    },
+    {
+      "order_id": "6afbdf89ce178d5849d34a63",
+      "user_id": null,
+      "email": "6296103605@fastrr.com",
+      "phone": "6296103605",
+      "status": "SUCCESS",
+      "subtotal_price": 447,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 447,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000401",
+            "quantity": 1,
+            "name": "ULTIMATE TRIO VARIETY PACK — 3 × 55g Pouches (165g)",
+            "price": 447
+          }
+        ]
+      },
+      "redirect_url": "http://localhost:3001/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-11-17T05:00:56.698Z",
+      "updated_at": "2026-11-17T05:03:33.997Z",
+      "fastrr_order_id": "445340948",
+      "payment_type": "CASH_ON_DELIVERY",
+      "payment_status": "Pending",
+      "shipping_address": {
+        "phone": "6296103605",
+        "alternate_phone": null,
+        "line1": "Lalman gas godown, mulai jyote, gossaipur, bagdogra",
+        "line2": "",
+        "city": "Darjeeling",
+        "pincode": "734014",
+        "state": "West Bengal",
+        "country": "India",
+        "country_code": "IN",
+        "landmark": null,
+        "first_name": "amit",
+        "last_name": "sharma",
+        "email": "6296103605@fastrr.com",
+        "gender": null
+      },
+      "billing_address": {
+        "phone": "6296103605",
+        "alternate_phone": null,
+        "line1": "Lalman gas godown, mulai jyote, gossaipur, bagdogra",
+        "line2": "",
+        "city": "Darjeeling",
+        "pincode": "734014",
+        "state": "West Bengal",
+        "country": "India",
+        "country_code": "IN",
+        "landmark": null,
+        "first_name": "amit",
+        "last_name": "sharma",
+        "email": "6296103605@fastrr.com",
+        "gender": null
+      }
+    },
+    {
+      "order_id": "6af84645e248346cce249082",
+      "user_id": null,
+      "email": null,
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 115,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 115,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000401",
+            "quantity": 1,
+            "name": "ULTIMATE TRIO VARIETY PACK — 3 × 20g Pouches (60g)",
+            "price": 115
+          }
+        ]
+      },
+      "redirect_url": "http://localhost:3001/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-11-14T11:30:06.282Z",
+      "updated_at": "2026-11-14T11:30:06.282Z"
+    },
+    {
+      "order_id": "6af8417aaa1eee5174a305d0",
+      "user_id": null,
+      "email": null,
+      "phone": null,
+      "status": "INITIATED",
+      "subtotal_price": 115,
+      "total_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_amount_payable": 115,
+      "coupon_codes": [],
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000401",
+            "quantity": 1,
+            "name": "ULTIMATE TRIO VARIETY PACK — 3 × 20g Pouches (60g)",
+            "price": 115
+          }
+        ]
+      },
+      "redirect_url": "http://localhost:3001/checkout/status",
+      "isDemo": false,
+      "created_at": "2026-11-14T11:09:39.828Z",
+      "updated_at": "2026-11-14T11:09:39.828Z"
+    },
+    {
+      "order_id": "PC-94011292",
+      "user_id": null,
+      "fastrr_order_id": "DEMO-242785",
+      "platform_order_id": "PC-94011292",
+      "status": "INITIATED",
+      "source": "web",
+      "payment_type": "PREPAID",
+      "payment_status": "Pending",
+      "phone": "9999999999",
+      "email": "guest@popculture.in",
+      "shipping_plan": "Express",
+      "shipping_charges": 0,
+      "subtotal_price": 149,
+      "coupon_codes": [],
+      "coupon_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_discount": 0,
+      "total_amount_payable": 149,
+      "rto_prediction": "low",
+      "shipping_address": null,
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000701",
+            "quantity": 1,
+            "name": "HIMALAYAN PINK SALT — 1 Pouch (60g)",
+            "price": 149
+          }
+        ]
+      },
+      "redirect_url": "http://localhost:3001/checkout/status",
+      "isDemo": true,
+      "stockDeducted": false,
+      "created_at": "2026-11-11T10:46:51.291Z",
+      "updated_at": "2026-11-11T10:46:51.291Z"
+    },
+    {
+      "order_id": "PC-64703678",
+      "user_id": null,
+      "fastrr_order_id": "DEMO-514811",
+      "platform_order_id": "PC-64703678",
+      "status": "INITIATED",
+      "source": "web",
+      "payment_type": "PREPAID",
+      "payment_status": "Pending",
+      "phone": "9999999999",
+      "email": "guest@popculture.in",
+      "shipping_plan": "Express",
+      "shipping_charges": 0,
+      "subtotal_price": 40,
+      "coupon_codes": [],
+      "coupon_discount": 0,
+      "loyalty_points_applied": 0,
+      "total_discount": 0,
+      "total_amount_payable": 40,
+      "rto_prediction": "low",
+      "shipping_address": null,
+      "cart_data": {
+        "items": [
+          {
+            "variant_id": "10000101",
+            "quantity": 1,
+            "name": "PERI PERI — 1 Pouch (20g)",
+            "price": 40
+          }
+        ]
+      },
+      "redirect_url": "http://localhost:3001/checkout/status",
+      "isDemo": true,
+      "stockDeducted": false,
+      "created_at": "2026-11-11T02:38:23.676Z",
+      "updated_at": "2026-11-11T02:38:23.676Z"
+    }
+  ],
+  "webhookLogs": [
+    {
+      "id": "log_1798384508723_evse3",
+      "timestamp": "2026-12-27T15:15:08.723Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹149"
+    },
+    {
+      "id": "log_1798384297743_h4g6f",
+      "timestamp": "2026-12-27T15:11:37.743Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹149"
+    },
+    {
+      "id": "log_1798383932829_wqico",
+      "timestamp": "2026-12-27T15:05:32.829Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹449"
+    },
+    {
+      "id": "log_1798383786512_bic7m",
+      "timestamp": "2026-12-27T15:03:06.512Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹149"
+    },
+    {
+      "id": "log_1798383761653_g0j9y",
+      "timestamp": "2026-12-27T15:02:41.653Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹449"
+    },
+    {
+      "id": "log_1798383722140_ybifc",
+      "timestamp": "2026-12-27T15:02:02.140Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹449"
+    },
+    {
+      "id": "log_1798383715547_oqs0s",
+      "timestamp": "2026-12-27T15:01:55.547Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹449"
+    },
+    {
+      "id": "log_1795968171253_7zlq0",
+      "timestamp": "2026-11-29T16:02:51.253Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹846"
+    },
+    {
+      "id": "log_1795968111146_9gfvt",
+      "timestamp": "2026-11-29T16:01:51.146Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹846"
+    },
+    {
+      "id": "log_1795776105964_19vu4",
+      "timestamp": "2026-11-27T10:41:45.964Z",
+      "direction": "OUTBOUND",
+      "event": "WELCOME_GOOGLE_SIGNUP",
+      "endpoint": "resend://webpopculture@gmail.com",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Sent email via Resend to webpopculture@gmail.com: Welcome to Pop Culture — 50 Crunch Points Credited!"
+    },
+    {
+      "id": "log_1795773240936_crbgk",
+      "timestamp": "2026-11-27T09:54:00.936Z",
+      "direction": "OUTBOUND",
+      "event": "WELCOME_GOOGLE_SIGNUP",
+      "endpoint": "gmail://amitsz3675@gmail.com",
+      "httpStatus": 0,
+      "ok": false,
+      "summary": "Email skipped (GMAIL_USER / GMAIL_APP_PASSWORD not set): Welcome to Pop Culture — 50 Crunch Points Credited!"
+    },
+    {
+      "id": "log_1795751934478_185ey",
+      "timestamp": "2026-11-27T03:58:54.478Z",
+      "direction": "OUTBOUND",
+      "event": "WELCOME_EMAIL",
+      "endpoint": "gmail://rohan@popculture.com",
+      "httpStatus": 0,
+      "ok": false,
+      "summary": "Email skipped (GMAIL_USER / GMAIL_APP_PASSWORD not set): Welcome to Pop Culture — Here are 50 Crunch Points!"
+    },
+    {
+      "id": "log_1794909879306_cpkez",
+      "timestamp": "2026-11-17T10:04:39.306Z",
+      "direction": "OUTBOUND",
+      "event": "BULK_CATALOG_SYNC",
+      "endpoint": "/wh/v1/custom/product + collection",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Pushed catalog to Shiprocket (9 succeeded, 0 failed)"
+    },
+    {
+      "id": "log_1794891813997_mo4pn",
+      "timestamp": "2026-11-17T05:03:33.997Z",
+      "direction": "OUTBOUND",
+      "event": "ORDER_DETAILS_POLL",
+      "endpoint": "/api/v1/custom-platform-order/details",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Synced order 6afbdf89ce178d5849d34a63 -> SUCCESS"
+    },
+    {
+      "id": "log_1794891657139_upcsg",
+      "timestamp": "2026-11-17T05:00:57.139Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹447"
+    },
+    {
+      "id": "log_1794655806563_4ctpb",
+      "timestamp": "2026-11-14T11:30:06.563Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹115"
+    },
+    {
+      "id": "log_1794654580132_9bvt2",
+      "timestamp": "2026-11-14T11:09:40.132Z",
+      "direction": "OUTBOUND",
+      "event": "CHECKOUT_ACCESS_TOKEN",
+      "endpoint": "/api/v1/access-token/checkout",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Generated Shiprocket checkout token for ₹115"
+    },
+    {
+      "id": "log_1794394011292_ff2cc",
+      "timestamp": "2026-11-11T10:46:51.292Z",
+      "direction": "OUTBOUND",
+      "event": "DEMO_CHECKOUT",
+      "endpoint": "/api/shiprocket/checkout-token",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Demo checkout order PC-94011292 created (INITIATED) for ₹149"
+    },
+    {
+      "id": "log_1794364703678_jq32g",
+      "timestamp": "2026-11-11T02:38:23.678Z",
+      "direction": "OUTBOUND",
+      "event": "DEMO_CHECKOUT",
+      "endpoint": "/api/shiprocket/checkout-token",
+      "httpStatus": 200,
+      "ok": true,
+      "summary": "Demo checkout order PC-64703678 created (INITIATED) for ₹40"
+    }
+  ],
+  "settings": {
+    "environment": "production",
+    "apiKey": "ev4fzQt97rZYM7TG",
+    "apiSecret": "rOYYmw7rjm4nvpi8scSyyJo4wniqyF9J",
+    "sellerDomain": "snackpopculture.com",
+    "redirectBaseUrl": "https://snackpopculture.com",
+    "loyaltyEnabled": true,
+    "gmailUser": "webpopculture@gmail.com",
+    "adminNotifyEmail": "contact@snackpopculture.com",
+    "updatedAt": "2026-11-14T10:52:30.458Z"
+  },
+  "loyalty": {
+    "9999999999": {
+      "mobile_number": "9999999999",
+      "available_points": 500,
+      "blocked": {}
+    },
+    "9876543210": {
+      "mobile_number": "9876543210",
+      "available_points": 50,
+      "blocked": {}
+    }
+  },
+  "users": [
+    {
+      "id": "9f6ab65d-eea6-4b3a-992b-e54d05d20431",
+      "email": "rohan@popculture.com",
+      "fullName": "Rohan Sharma",
+      "phone": "9876543210",
+      "role": "customer",
+      "loyaltyPoints": 50,
+      "gameHighScore": 0,
+      "totalRuns": 0,
+      "totalDistance": 0,
+      "savedAddress": null,
+      "passwordHash": "f92ea633d6b5a3748972e09d74ae47c9:77bd34b23582a905db86b6dae491319d932fa5188e91bfa459a0725afcadd87541ec1d5b54694a6fad7984c1426001c9b81e693d88143a9c62845c2a02acacb2",
+      "createdAt": "2026-11-27T03:58:52.936981+00:00",
+      "updatedAt": "2026-11-27T03:58:52.936981+00:00",
+      "cartItems": [],
+      "cartUpdatedAt": "2026-11-27T04:44:56.846Z"
+    },
+    {
+      "id": "0fcfa3fb-a0f8-45e2-ba6c-c3308fe85b2c",
+      "email": "amitsz3675@gmail.com",
+      "fullName": "amit sharma",
+      "phone": "",
+      "role": "admin",
+      "loyaltyPoints": 432,
+      "gameHighScore": 3306,
+      "totalRuns": 18,
+      "totalDistance": 10527,
+      "savedAddress": null,
+      "passwordHash": "",
+      "createdAt": "2026-11-11T04:38:45.208582+00:00",
+      "updatedAt": "2026-12-02T13:56:43.683+00:00"
+    },
+    {
+      "id": "0280d58b-568a-4d25-be4e-2cffb801ef72",
+      "email": "webpopculture@gmail.com",
+      "fullName": "Pop Culture Tech",
+      "phone": "",
+      "role": "customer",
+      "loyaltyPoints": 50,
+      "gameHighScore": 0,
+      "totalRuns": 0,
+      "totalDistance": 0,
+      "savedAddress": null,
+      "passwordHash": "",
+      "createdAt": "2026-11-27T10:41:43.076678+00:00",
+      "updatedAt": "2026-11-27T10:41:43.076678+00:00"
+    }
+  ],
+  "coupons": [
+    {
+      "code": "POP10",
+      "discountType": "percent",
+      "value": 10,
+      "minOrder": 0,
+      "maxDiscount": 200,
+      "active": true,
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "code": "FIRST50",
+      "discountType": "fixed",
+      "value": 50,
+      "minOrder": 200,
+      "maxDiscount": null,
+      "active": true,
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    }
+  ],
+  "gameRuns": [
+    {
+      "id": "run_1796217980210_wivk",
+      "userId": "0fcfa3fb-a0f8-45e2-ba6c-c3308fe85b2c",
+      "userName": "amit sharma",
+      "distance": 137,
+      "pointsEarned": 5,
+      "createdAt": "2026-12-02T13:26:20.210Z"
+    }
+  ],
+  "reviews": []
+}

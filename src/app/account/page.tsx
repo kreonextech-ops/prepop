@@ -1,0 +1,1048 @@
+"use client";
+
+import React, { Suspense, useCallback, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  Coins,
+  Trophy,
+  Package,
+  MapPin,
+  LogOut,
+  Save,
+  Gamepad2,
+  Loader2,
+  CheckCircle2,
+  ShoppingBag,
+  RefreshCw,
+  RotateCcw,
+  Sparkles,
+  LayoutDashboard,
+  Clock,
+  Heart,
+  Truck,
+  ShieldCheck,
+  ExternalLink,
+  Phone,
+  AlertCircle,
+  Plus,
+} from "lucide-react";
+import { useAuth } from "@/components/AuthContext";
+import { launchShiprocketFastrrCheckout } from "@/lib/fastrrClient";
+import { PRODUCTS, COMBOS } from "@/data/products";
+
+function AccountTopBar() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-[#522C28]/10 bg-[#FFF8EE]/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+        <Link href="/" className="flex items-center">
+          <img src="/pop-culture-logo.svg" alt="Pop Culture" className="h-8 w-auto" />
+        </Link>
+        <Link
+          href="/"
+          className="text-xs font-bold uppercase tracking-wider text-[#522C28]/75 hover:text-[#D73B3A] transition"
+        >
+          ← Back to Home
+        </Link>
+      </div>
+    </header>
+  );
+}
+import type { StoreGameRun, StoreOrder } from "@/lib/store";
+
+type DashboardTab = "overview" | "orders" | "favorites" | "profile" | "rewards";
+type OrderFilter = "all" | "active" | "completed";
+
+interface DashboardStats {
+  totalOrders: number;
+  activeOrders: number;
+  completedOrders: number;
+  totalSpent: number;
+}
+
+function AccountDashboardContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const tabParam = searchParams.get("tab") as DashboardTab | null;
+  const { user, loading, logout, refreshUser, isFavorite, toggleFavorite } = useAuth();
+  const addItem = (
+    item: { variantId: number; name: string; [key: string]: unknown },
+    qty = 1,
+    _openDrawer?: boolean
+  ) => {
+    void launchShiprocketFastrrCheckout(
+      [{ variantId: item.variantId, quantity: qty }],
+      user ? { email: user.email, phone: user.phone } : undefined
+    );
+  };
+
+  const [orders, setOrders] = useState<StoreOrder[]>([]);
+  const [recentRuns, setRecentRuns] = useState<StoreGameRun[]>([]);
+  const [stats, setStats] = useState<DashboardStats | null>(null);
+  const [fetching, setFetching] = useState(true);
+  const [activeTab, setActiveTab] = useState<DashboardTab>("overview");
+
+  useEffect(() => {
+    if (
+      tabParam === "overview" ||
+      tabParam === "orders" ||
+      tabParam === "favorites" ||
+      tabParam === "profile" ||
+      tabParam === "rewards"
+    ) {
+      setActiveTab(tabParam);
+    }
+  }, [tabParam]);
+  const [orderFilter, setOrderFilter] = useState<OrderFilter>("all");
+
+  const [fullName, setFullName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [line1, setLine1] = useState("");
+  const [city, setCity] = useState("");
+  const [stateName, setStateName] = useState("");
+  const [pincode, setPincode] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  const loadDashboard = useCallback(async () => {
+    setFetching(true);
+    try {
+      const res = await fetch("/api/auth/me", { cache: "no-store" });
+      const d = await res.json();
+      if (Array.isArray(d.orders)) setOrders(d.orders);
+      if (Array.isArray(d.recentRuns)) setRecentRuns(d.recentRuns);
+      if (d.stats) setStats(d.stats as DashboardStats);
+    } catch {
+      // Keep UI usable even on transient error
+    } finally {
+      setFetching(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (loading) return;
+    if (!user) {
+      router.push("/login?next=/account");
+      return;
+    }
+
+    setFullName(user.fullName || "");
+    setPhone(user.phone || "");
+    setLine1(user.savedAddress?.line1 || "");
+    setCity(user.savedAddress?.city || "");
+    setStateName(user.savedAddress?.state || "");
+    setPincode(user.savedAddress?.pincode || "");
+
+    void loadDashboard();
+  }, [loading, user, router, loadDashboard]);
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    setSaveMessage(null);
+    setSaveError(null);
+    try {
+      const res = await fetch("/api/auth/me", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          phone,
+          savedAddress: line1
+            ? { line1, city, state: stateName, pincode }
+            : null,
+        }),
+      });
+      const json = await res.json();
+      if (res.ok && json.ok) {
+        await refreshUser();
+        setSaveMessage("Profile & delivery address saved!");
+        setTimeout(() => setSaveMessage(null), 2500);
+      } else {
+        setSaveError(json.error || "Could not save profile.");
+      }
+    } catch {
+      setSaveError("Network error while saving.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleReorder = (order: StoreOrder) => {
+    const items = order.cart_data?.items || [];
+    if (items.length === 0) return;
+
+    items.forEach((item, idx) => {
+      const vid = Number(item.variant_id) || 1001;
+      addItem(
+        {
+          variantId: vid,
+          slug: "peri-peri",
+          name: item.name || "Pop Culture Makhana",
+          variantLabel: "Standard Pack",
+          price: Number(item.price) || 149,
+          image: "/packets/peri peri.svg",
+        },
+        Math.max(1, Number(item.quantity) || 1),
+        idx === items.length - 1
+      );
+    });
+  };
+
+  if (loading || !user) {
+    return (
+      <div className="min-h-screen bg-[#FFF8EE] text-[#522C28]">
+        <AccountTopBar />
+        <div className="max-w-4xl mx-auto py-24 text-center font-black uppercase text-sm">
+          Loading your customer dashboard...
+        </div>
+      </div>
+    );
+  }
+
+  const filteredOrders = orders.filter((order) => {
+    const st = (order.status || "").toUpperCase();
+    if (orderFilter === "active") {
+      return st !== "DELIVERED" && st !== "FAILED" && st !== "CANCELLED";
+    }
+    if (orderFilter === "completed") {
+      return st === "SUCCESS" || st === "DELIVERED";
+    }
+    return true;
+  });
+
+  const computedTotalSpent =
+    stats?.totalSpent ??
+    orders.reduce((sum, o) => sum + (Number(o.total_amount_payable) || 0), 0);
+  const computedActiveOrders =
+    stats?.activeOrders ??
+    orders.filter((o) => {
+      const st = (o.status || "").toUpperCase();
+      return st !== "DELIVERED" && st !== "FAILED" && st !== "CANCELLED";
+    }).length;
+
+  const getStatusBadgeStyle = (status: string) => {
+    const st = status.toUpperCase();
+    if (st === "SUCCESS" || st === "DELIVERED") {
+      return "bg-emerald-100 text-emerald-800 border border-emerald-300";
+    }
+    if (st === "FAILED" || st === "CANCELLED") {
+      return "bg-red-100 text-red-800 border border-red-300";
+    }
+    if (st === "SHIPPED" || st === "IN_TRANSIT" || st === "OUT_FOR_DELIVERY") {
+      return "bg-blue-100 text-blue-800 border border-blue-300";
+    }
+    return "bg-amber-100 text-amber-800 border border-amber-300";
+  };
+
+  const getFavoriteProduct = (slug: string) => {
+    const p = Object.values(PRODUCTS).find((item) => item.slug === slug);
+    if (p) {
+      return {
+        slug: p.slug,
+        name: p.name,
+        badge: p.badge,
+        tagline: p.tagline,
+        packImage: p.packImage,
+        price: p.pricing.single.price,
+        packText: p.pricing.single.count,
+        variantId: p.variantIds.single,
+        isCombo: false,
+      };
+    }
+    const c = Object.values(COMBOS).find((item) => item.slug === slug);
+    if (c) {
+      return {
+        slug: c.slug,
+        name: c.name,
+        badge: c.badge,
+        tagline: c.tagline,
+        packImage: c.packImage,
+        price: c.price,
+        packText: c.packCountText,
+        variantId: c.variantId,
+        isCombo: true,
+      };
+    }
+    return null;
+  };
+
+  const handleAddFavoriteToCart = (item: NonNullable<ReturnType<typeof getFavoriteProduct>>) => {
+    addItem(
+      {
+        variantId: item.variantId,
+        slug: item.slug,
+        name: item.name,
+        variantLabel: item.packText,
+        price: item.price,
+        image: item.packImage,
+      },
+      1,
+      true
+    );
+  };
+
+  const renderOrderCard = (order: StoreOrder) => {
+    const addr = order.shipping_address as Record<string, unknown> | null | undefined;
+    const addrLine = addr
+      ? [addr.line1, addr.city, addr.pincode].filter(Boolean).join(", ")
+      : "";
+
+    const isPaid =
+      (order.status || "").toUpperCase() === "SUCCESS" ||
+      (order.payment_status || "").toUpperCase() === "PAID";
+    const isCOD =
+      (order.payment_type || "").toUpperCase().includes("COD") ||
+      (!isPaid && (order.status || "").toUpperCase() === "INITIATED");
+
+    return (
+      <div
+        key={order.order_id}
+        className="p-4 sm:p-5 rounded-2xl bg-[#FFF8EE]/75 border border-[#522C28]/15 space-y-3"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-black text-sm text-[#25100E]">#{order.order_id}</span>
+
+              {/* Payment Status Pill */}
+              {isPaid ? (
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-100 text-emerald-800 border border-emerald-300 inline-flex items-center gap-1">
+                  <ShieldCheck className="w-3 h-3 text-emerald-600" />
+                  <span>PAID (Prepaid Online)</span>
+                </span>
+              ) : isCOD ? (
+                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-100 text-amber-800 border border-amber-300 inline-flex items-center gap-1">
+                  <AlertCircle className="w-3 h-3 text-amber-600" />
+                  <span>COD (Cash on Delivery)</span>
+                </span>
+              ) : (
+                <span
+                  className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase ${getStatusBadgeStyle(
+                    order.status || "INITIATED"
+                  )}`}
+                >
+                  {order.status || "INITIATED"}
+                </span>
+              )}
+
+              {/* Delivery Step Badge */}
+              <span className="px-2 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-[10px] font-black uppercase inline-flex items-center gap-1">
+                <Truck className="w-3 h-3 text-blue-600" />
+                <span>
+                  {order.status === "DELIVERED"
+                    ? "Delivered"
+                    : order.status === "SHIPPED"
+                    ? "In Transit (Shiprocket)"
+                    : "Confirmed & Packing"}
+                </span>
+              </span>
+
+              {order.isDemo && (
+                <span className="px-2 py-0.5 rounded-full bg-[#FAC537]/30 text-[10px] font-black uppercase text-[#522C28]">
+                  Demo
+                </span>
+              )}
+            </div>
+
+            <p className="text-[11px] text-[#522C28]/60 mt-1 flex flex-wrap items-center gap-1.5">
+              <Clock className="w-3 h-3 shrink-0" />
+              <span>{new Date(order.created_at).toLocaleString()}</span>
+              {order.phone && <span>• Mobile: +91 {order.phone}</span>}
+              {order.edd ? <span>• Est. Delivery: {order.edd}</span> : null}
+            </p>
+          </div>
+
+          <div className="text-left sm:text-right">
+            <p className="font-black text-lg text-[#25100E]">
+              ₹{order.total_amount_payable ?? order.subtotal_price ?? 0}
+            </p>
+          </div>
+        </div>
+
+        {/* Order Fulfillment Stepper */}
+        <div className="bg-white/80 rounded-xl border border-[#522C28]/10 p-2.5">
+          <div className="grid grid-cols-4 gap-1 text-center text-[10px] font-black uppercase">
+            <div className="text-emerald-700 bg-emerald-50 rounded-lg py-1 border border-emerald-200">
+              ✓ 1. Placed
+            </div>
+            <div
+              className={`${
+                isPaid
+                  ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+                  : isCOD
+                  ? "text-amber-700 bg-amber-50 border-amber-200"
+                  : "text-[#522C28]/60 bg-[#FFF8EE] border-[#522C28]/10"
+              } rounded-lg py-1 border`}
+            >
+              {isPaid ? "✓ 2. Paid" : isCOD ? "2. COD Due" : "2. Payment"}
+            </div>
+            <div
+              className={`${
+                order.status === "SHIPPED" || order.status === "DELIVERED"
+                  ? "text-blue-700 bg-blue-50 border-blue-200"
+                  : "text-[#522C28]/50 bg-[#FFF8EE]/60 border-[#522C28]/10"
+              } rounded-lg py-1 border`}
+            >
+              {order.status === "SHIPPED" || order.status === "DELIVERED"
+                ? "✓ 3. Shipped"
+                : "3. Dispatch"}
+            </div>
+            <div
+              className={`${
+                order.status === "DELIVERED"
+                  ? "text-emerald-700 bg-emerald-50 border-emerald-200"
+                  : "text-[#522C28]/50 bg-[#FFF8EE]/60 border-[#522C28]/10"
+              } rounded-lg py-1 border`}
+            >
+              {order.status === "DELIVERED" ? "✓ 4. Delivered" : "4. Delivery"}
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-white/90 rounded-xl border border-[#522C28]/10 px-3 py-2.5 space-y-1">
+          {(order.cart_data?.items || []).map((i, idx) => (
+            <div key={idx} className="flex justify-between text-xs font-semibold text-[#522C28]">
+              <span>
+                {i.quantity}× {i.name || `Variant #${i.variant_id}`}
+              </span>
+              {i.price ? (
+                <span className="font-bold text-[#25100E]">₹{i.price * i.quantity}</span>
+              ) : null}
+            </div>
+          ))}
+        </div>
+
+        {addrLine && (
+          <p className="text-[11px] font-semibold text-[#522C28]/70 flex items-center gap-1.5">
+            <MapPin className="w-3.5 h-3.5 text-[#D73B3A] shrink-0" />
+            <span className="truncate">Delivering to: {addrLine}</span>
+          </p>
+        )}
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <Link
+            href={`/checkout/status?oid=${encodeURIComponent(order.order_id)}&ost=${order.status}`}
+            className="text-xs font-black text-[#D73B3A] hover:underline inline-flex items-center gap-1"
+          >
+            <span>Live Delivery Status & Tracking</span>
+            <ExternalLink className="w-3 h-3" />
+          </Link>
+
+          {(order.cart_data?.items || []).length > 0 && (
+            <button
+              type="button"
+              onClick={() => handleReorder(order)}
+              className="px-3.5 py-1.5 rounded-full bg-white border border-[#522C28]/20 hover:border-[#D73B3A] text-[11px] font-black uppercase text-[#25100E] hover:text-[#D73B3A] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <RotateCcw className="w-3 h-3" />
+              <span>Reorder</span>
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FFF8EE] text-[#522C28] flex flex-col">
+      <AccountTopBar />
+
+      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+        {/* Top Dashboard Header */}
+        <div className="bg-white rounded-3xl border-2 border-[#522C28]/15 p-6 sm:p-8 shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-widest text-[#D73B3A]">
+              <LayoutDashboard className="w-3.5 h-3.5" />
+              <span>Customer Dashboard</span>
+            </span>
+            <h1 className="font-display text-3xl sm:text-4xl uppercase text-[#25100E] mt-1">
+              Hey, {user.fullName}!
+            </h1>
+            <p className="text-xs sm:text-sm font-semibold text-[#522C28]/75">
+              {user.email}
+              {user.phone ? ` • +91 ${user.phone}` : " • Add your phone below for Shiprocket delivery alerts"}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => void loadDashboard()}
+              disabled={fetching}
+              className="px-3.5 py-2 rounded-full bg-[#FFF8EE] border border-[#522C28]/20 text-xs font-black uppercase text-[#522C28] hover:border-[#D73B3A] inline-flex items-center gap-1.5 cursor-pointer transition-[border-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${fetching ? "animate-spin" : ""}`} />
+              <span>Refresh</span>
+            </button>
+            <Link
+              href="/shop"
+              className="px-4 py-2 rounded-full bg-[#D73B3A] text-white text-xs font-black uppercase inline-flex items-center gap-1.5 shadow-xs hover:bg-[#FB0008] transition-[background-color,transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:scale-95"
+            >
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span>Shop Snacks</span>
+            </Link>
+            <Link
+              href="/#discover"
+              className="px-4 py-2 rounded-full bg-[#FAC537] text-[#522C28] text-xs font-black uppercase inline-flex items-center gap-1.5 shadow-xs hover:scale-105 transition-[transform,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95"
+            >
+              <Gamepad2 className="w-4 h-4" />
+              <span>Play Fox Runner</span>
+            </Link>
+            <button
+              type="button"
+              onClick={async () => {
+                await logout();
+                router.push("/");
+              }}
+              className="px-4 py-2 rounded-full bg-[#FFF8EE] border border-[#522C28]/20 text-xs font-black uppercase text-[#522C28] hover:border-[#D73B3A] hover:text-[#D73B3A] inline-flex items-center gap-1.5 cursor-pointer transition-[border-color,color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 3 Highlight Stat Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <button
+            type="button"
+            onClick={() => setActiveTab("favorites")}
+            className="bg-white rounded-2xl border-2 border-[#D73B3A]/30 hover:border-[#D73B3A] p-5 shadow-xs flex items-center gap-4 text-left cursor-pointer transition-all hover:scale-102 group"
+          >
+            <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[#D73B3A] flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+              <Heart className="w-6 h-6 fill-[#D73B3A]" />
+            </div>
+            <div>
+              <p className="text-[11px] font-black uppercase text-[#522C28]/60">
+                My Favorites
+              </p>
+              <p className="font-display text-2xl sm:text-3xl text-[#25100E]">
+                {user.favorites?.length || 0} saved
+              </p>
+              <p className="text-[11px] font-bold text-[#D73B3A] flex items-center gap-1">
+                <span>View favorites</span>
+                <span>→</span>
+              </p>
+            </div>
+          </button>
+
+          <div className="bg-white rounded-2xl border border-[#522C28]/15 p-5 shadow-xs flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-[#3CA837] flex items-center justify-center shrink-0">
+              <Package className="w-6 h-6" />
+            </div>
+            <div>
+              <p className="text-[11px] font-black uppercase text-[#522C28]/60">Orders Placed</p>
+              <p className="font-display text-2xl sm:text-3xl text-[#25100E]">
+                {fetching ? "..." : orders.length}
+              </p>
+              <p className="text-[11px] font-bold text-[#522C28]/70">
+                {computedActiveOrders} active • ₹{computedTotalSpent} spent
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl border border-[#522C28]/15 p-5 shadow-xs flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-amber-50 text-[#D73B3A] flex items-center justify-center shrink-0">
+              <Trophy className="w-6 h-6" />
+            </div>
+            <div>
+              <p className="text-[11px] font-black uppercase text-[#522C28]/60">
+                Fox Runner Best
+              </p>
+              <p className="font-display text-2xl sm:text-3xl text-[#25100E]">
+                {user.gameHighScore}m
+              </p>
+              <p className="text-[11px] font-bold text-[#522C28]/70">
+                {user.totalRuns} runs • {user.totalDistance}m total
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Dashboard Section Tabs */}
+        <div className="flex flex-wrap items-center gap-2">
+          {[
+            { id: "overview" as const, label: "Overview" },
+            { id: "orders" as const, label: `My Orders (${orders.length})` },
+            { id: "favorites" as const, label: `Favorites (${user.favorites?.length || 0})` },
+            { id: "profile" as const, label: "Profile & Address" },
+            { id: "rewards" as const, label: "Fox Runner Contest" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`px-4 py-2 rounded-full text-xs font-black uppercase cursor-pointer transition-[transform,background-color,color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 ${
+                activeTab === tab.id
+                  ? "bg-[#25100E] text-[#FAC537] shadow-xs"
+                  : "bg-white border border-[#522C28]/15 text-[#522C28]/75 hover:border-[#D73B3A]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Tab Content */}
+        {(activeTab === "overview" || activeTab === "orders") && (
+          <div
+            className={`grid grid-cols-1 ${
+              activeTab === "overview" ? "lg:grid-cols-5" : ""
+            } gap-6`}
+          >
+            {/* Orders Column */}
+            <div
+              className={`${
+                activeTab === "overview" ? "lg:col-span-3" : ""
+              } bg-white rounded-3xl border border-[#522C28]/15 p-6 shadow-xs`}
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 className="font-display text-xl uppercase text-[#25100E]">
+                    Orders & Live Tracking
+                  </h2>
+                  <p className="text-[11px] font-semibold text-[#522C28]/65">
+                    Every order placed with {user.email} appears here automatically.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1.5">
+                  {(
+                    [
+                      { id: "all", label: "All" },
+                      { id: "active", label: "Active" },
+                      { id: "completed", label: "Completed" },
+                    ] as const
+                  ).map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setOrderFilter(f.id)}
+                      className={`px-3 py-1 rounded-full text-[11px] font-black uppercase cursor-pointer transition-[background-color,color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-95 ${
+                        orderFilter === f.id
+                          ? "bg-[#D73B3A] text-white"
+                          : "bg-[#FFF8EE] text-[#522C28]/75 hover:text-[#D73B3A]"
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {fetching ? (
+                <div className="py-10 text-center text-xs font-bold text-[#522C28]/60 flex items-center justify-center gap-2">
+                  <Loader2 className="w-4 h-4 animate-spin text-[#D73B3A]" />
+                  <span>Loading your orders...</span>
+                </div>
+              ) : filteredOrders.length === 0 ? (
+                <div className="py-8 text-center bg-[#FFF8EE]/60 rounded-2xl border border-[#522C28]/10">
+                  <p className="text-sm font-bold text-[#522C28]/75">
+                    {orderFilter === "all"
+                      ? "No orders placed yet."
+                      : `No ${orderFilter} orders found.`}
+                  </p>
+                  <Link
+                    href="/shop"
+                    className="inline-block mt-3 px-5 py-2 rounded-full bg-[#D73B3A] text-white text-xs font-black uppercase"
+                  >
+                    Shop Crunch Flavours
+                  </Link>
+                </div>
+              ) : (
+                <div className="space-y-3">{filteredOrders.map(renderOrderCard)}</div>
+              )}
+            </div>
+
+            {/* Right Sidebar on Overview: Quick Address & Recent Game Runs */}
+            {activeTab === "overview" && (
+              <div className="lg:col-span-2 space-y-6">
+                {/* Saved Address Summary Card */}
+                <div className="bg-white rounded-3xl border border-[#522C28]/15 p-6 shadow-xs space-y-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-5 h-5 text-[#D73B3A]" />
+                      <h2 className="font-display text-lg uppercase text-[#25100E]">
+                        Delivery Details
+                      </h2>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab("profile")}
+                      className="text-xs font-black text-[#D73B3A] hover:underline cursor-pointer"
+                    >
+                      Edit →
+                    </button>
+                  </div>
+
+                  {line1 ? (
+                    <div className="p-3.5 rounded-2xl bg-[#FFF8EE] border border-[#522C28]/10 text-xs space-y-1">
+                      <p className="font-black text-[#25100E]">{fullName || user.fullName}</p>
+                      <p className="font-semibold text-[#522C28]/80">{line1}</p>
+                      <p className="font-semibold text-[#522C28]/80">
+                        {[city, stateName, pincode].filter(Boolean).join(", ")}
+                      </p>
+                      {phone && (
+                        <p className="font-bold text-[#522C28]/70">Phone: +91 {phone}</p>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="p-4 rounded-2xl bg-[#FFF8EE] border border-dashed border-[#522C28]/25 text-xs">
+                      <p className="font-bold text-[#522C28]/75">
+                        Save your address & mobile number once for faster 1-click Shiprocket checkout.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab("profile")}
+                        className="mt-2.5 px-3.5 py-1.5 rounded-full bg-[#25100E] text-[#FAC537] text-[11px] font-black uppercase cursor-pointer"
+                      >
+                        Add Address
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {/* Recent Fox Runner Runs Card */}
+                <div className="bg-white rounded-3xl border border-[#522C28]/15 p-6 shadow-xs">
+                  <div className="flex items-center justify-between mb-3">
+                    <h2 className="font-display text-lg uppercase text-[#25100E]">
+                      Fox Runner Runs
+                    </h2>
+                    <Link
+                      href="/#discover"
+                      className="text-xs font-black text-[#D73B3A] hover:underline"
+                    >
+                      Play Fox Runner →
+                    </Link>
+                  </div>
+                  {recentRuns.length === 0 ? (
+                    <p className="text-xs font-semibold text-[#522C28]/70 py-2">
+                      Play Fox Runner on the homepage while signed in to submit your high score for the Monthly Free Snack Hamper!
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2.5">
+                      {recentRuns.slice(0, 6).map((run) => (
+                        <div
+                          key={run.id}
+                          className="p-3 rounded-2xl bg-[#FFF8EE] border border-[#522C28]/10 text-xs"
+                        >
+                          <p className="font-mono font-black text-base text-[#25100E]">
+                            {run.distance}m
+                          </p>
+                          <p className="font-bold text-[#D73B3A] text-[10px] uppercase">Contest Run</p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Dedicated Profile & Address Tab */}
+        {activeTab === "profile" && (
+          <form
+            onSubmit={handleSaveProfile}
+            className="max-w-2xl bg-white rounded-3xl border border-[#522C28]/15 p-6 sm:p-8 shadow-xs space-y-4"
+          >
+            <div className="flex items-center gap-2">
+              <MapPin className="w-5 h-5 text-[#D73B3A]" />
+              <h2 className="font-display text-2xl uppercase text-[#25100E]">
+                Profile & Saved Delivery Address
+              </h2>
+            </div>
+            <p className="text-xs font-semibold text-[#522C28]/70">
+              Used to prefill Shiprocket checkout and link SMS/WhatsApp order updates to your dashboard.
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-[11px] font-black uppercase text-[#522C28]/70 mb-1">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8EE] border border-[#522C28]/20 text-sm font-semibold"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-black uppercase text-[#522C28]/70 mb-1">
+                  Phone Number
+                </label>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="9876543210"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8EE] border border-[#522C28]/20 text-sm font-semibold"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-black uppercase text-[#522C28]/70 mb-1">
+                Street Address
+              </label>
+              <input
+                type="text"
+                value={line1}
+                onChange={(e) => setLine1(e.target.value)}
+                placeholder="Flat 4B, Linking Road"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8EE] border border-[#522C28]/20 text-sm font-semibold"
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-[11px] font-black uppercase text-[#522C28]/70 mb-1">
+                  City
+                </label>
+                <input
+                  type="text"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  placeholder="Mumbai"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8EE] border border-[#522C28]/20 text-sm font-semibold"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-black uppercase text-[#522C28]/70 mb-1">
+                  State
+                </label>
+                <input
+                  type="text"
+                  value={stateName}
+                  onChange={(e) => setStateName(e.target.value)}
+                  placeholder="Maharashtra"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8EE] border border-[#522C28]/20 text-sm font-semibold"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-black uppercase text-[#522C28]/70 mb-1">
+                  Pincode
+                </label>
+                <input
+                  type="text"
+                  value={pincode}
+                  onChange={(e) => setPincode(e.target.value)}
+                  placeholder="400050"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFF8EE] border border-[#522C28]/20 text-sm font-semibold"
+                />
+              </div>
+            </div>
+
+            {saveError && (
+              <p className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl p-2.5">
+                {saveError}
+              </p>
+            )}
+
+            {saveMessage && (
+              <p className="text-xs font-bold text-[#3CA837] flex items-center gap-1">
+                <CheckCircle2 className="w-4 h-4" />
+                {saveMessage}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={saving}
+              className="px-6 py-3 rounded-full bg-[#25100E] text-[#FAC537] font-black text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+              <span>Save Profile & Address</span>
+            </button>
+          </form>
+        )}
+
+        {/* Dedicated Favorites Tab */}
+        {activeTab === "favorites" && (
+          <div className="bg-white rounded-3xl border border-[#522C28]/15 p-6 sm:p-8 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-2xl uppercase text-[#25100E] flex items-center gap-2">
+                  <Heart className="w-5 h-5 text-[#D73B3A] fill-[#D73B3A]" />
+                  <span>My Favorite Flavours & Bundles</span>
+                </h2>
+                <p className="text-xs font-semibold text-[#522C28]/70 mt-0.5">
+                  Your saved snacks for easy 1-click reordering and checkout.
+                </p>
+              </div>
+              <Link
+                href="/shop"
+                className="px-4 py-2 rounded-full bg-[#D73B3A] text-white text-xs font-black uppercase inline-flex items-center gap-1.5 self-start shadow-xs hover:bg-[#FB0008] transition-colors"
+              >
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>Explore Flavours</span>
+              </Link>
+            </div>
+
+            {!user.favorites || user.favorites.length === 0 ? (
+              <div className="py-12 text-center bg-[#FFF8EE]/60 rounded-3xl border border-[#522C28]/10 px-4">
+                <div className="w-16 h-16 mx-auto rounded-full bg-[#D73B3A]/10 flex items-center justify-center text-[#D73B3A] mb-3">
+                  <Heart className="w-8 h-8 stroke-[1.5]" />
+                </div>
+                <h3 className="font-display text-xl uppercase text-[#25100E]">
+                  No Favorites Saved Yet
+                </h3>
+                <p className="text-xs font-semibold text-[#522C28]/70 max-w-md mx-auto mt-1 mb-5">
+                  Click the heart icon on any flavour or bundle in our shop to save your go-to
+                  snacks here!
+                </p>
+                <Link
+                  href="/shop"
+                  className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#25100E] text-[#FAC537] text-xs font-black uppercase hover:bg-black transition-colors"
+                >
+                  <span>Browse All Snacks</span>
+                </Link>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {user.favorites.map((slug) => {
+                  const item = getFavoriteProduct(slug);
+                  if (!item) return null;
+                  return (
+                    <div
+                      key={slug}
+                      onClick={(e) => {
+                        if ((e.target as HTMLElement).closest("button, a")) return;
+                        router.push(`/product/${slug}`);
+                      }}
+                      className="p-4 sm:p-5 rounded-2xl bg-[#FFF8EE]/80 border-2 border-[#522C28]/15 hover:border-[#D73B3A]/50 transition-all shadow-xs flex flex-col justify-between group cursor-pointer"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2 mb-2">
+                          <span className="px-2.5 py-0.5 rounded-full bg-white border border-[#522C28]/15 text-[10px] font-black uppercase text-[#25100E]">
+                            {item.badge}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              void toggleFavorite(slug);
+                            }}
+                            className="p-1.5 rounded-full bg-white border border-[#522C28]/15 text-[#D73B3A] hover:bg-red-50 transition-colors cursor-pointer"
+                            title="Remove from favorites"
+                          >
+                            <Heart className="w-4 h-4 fill-[#D73B3A]" />
+                          </button>
+                        </div>
+
+                        <Link href={`/product/${slug}`} className="h-40 flex items-center justify-center py-2 block">
+                          <img
+                            src={item.packImage}
+                            alt={item.name}
+                            className="h-36 w-auto object-contain drop-shadow-md group-hover:scale-105 transition-transform"
+                          />
+                        </Link>
+
+                        <Link href={`/product/${slug}`}>
+                          <h4 className="font-display text-lg uppercase text-[#25100E] mt-2 hover:text-[#D73B3A] transition-colors">
+                            {item.name}
+                          </h4>
+                        </Link>
+                        <p className="text-xs font-bold text-[#D73B3A]">{item.tagline}</p>
+                        <p className="text-[11px] text-[#522C28]/70 mt-1">{item.packText}</p>
+                      </div>
+
+                      <div className="mt-4 pt-3 border-t border-[#522C28]/10 flex items-center justify-between">
+                        <span className="font-black text-lg text-[#25100E]">₹{item.price}</span>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleAddFavoriteToCart(item);
+                          }}
+                          className="px-4 py-2 rounded-full bg-[#25100E] text-[#FAC537] hover:bg-black text-xs font-black uppercase inline-flex items-center gap-1.5 cursor-pointer shadow-xs active:scale-95 transition-all"
+                        >
+                          <Plus className="w-3.5 h-3.5 stroke-[3]" />
+                          <span>Add to Cart</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* Dedicated Fox Runner & Rewards Tab */}
+        {activeTab === "rewards" && (
+          <div className="bg-white rounded-3xl border border-[#522C28]/15 p-6 sm:p-8 shadow-xs space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-2xl uppercase text-[#25100E] flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-[#D73B3A]" />
+                  <span>Fox Runner Monthly Hamper Contest</span>
+                </h2>
+                <p className="text-xs font-semibold text-[#522C28]/70 mt-0.5">
+                  Run as far as you can in the Fox Runner game. Every month, the player with the longest run wins a curated Pop Culture Snack Hamper delivered to their doorstep!
+                </p>
+              </div>
+              <Link
+                href="/#discover"
+                className="px-5 py-2.5 rounded-full bg-[#FAC537] text-[#522C28] text-xs font-black uppercase inline-flex items-center gap-1.5 self-start"
+              >
+                <Gamepad2 className="w-4 h-4" />
+                <span>Play Now</span>
+              </Link>
+            </div>
+
+            {recentRuns.length === 0 ? (
+              <div className="py-10 text-center bg-[#FFF8EE]/60 rounded-2xl border border-[#522C28]/10">
+                <p className="text-sm font-bold text-[#522C28]/75">No Fox Runner runs recorded yet.</p>
+                <Link
+                  href="/#discover"
+                  className="inline-block mt-3 px-5 py-2 rounded-full bg-[#D73B3A] text-white text-xs font-black uppercase"
+                >
+                  Start Running & Compete
+                </Link>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {recentRuns.map((run) => (
+                  <div
+                    key={run.id}
+                    className="p-4 rounded-2xl bg-[#FFF8EE] border border-[#522C28]/15 space-y-1"
+                  >
+                    <p className="font-mono font-black text-xl text-[#25100E]">{run.distance}m</p>
+                    <p className="text-xs font-black text-[#D73B3A] uppercase">
+                      Contest Run
+                    </p>
+                    <p className="text-[10px] font-semibold text-[#522C28]/55">
+                      {new Date(run.createdAt).toLocaleString()}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default function AccountPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#FFF8EE] text-[#522C28]">
+          <AccountTopBar />
+          <div className="max-w-4xl mx-auto py-24 text-center font-black uppercase text-sm">
+            Loading your customer dashboard...
+          </div>
+        </div>
+      }
+    >
+      <AccountDashboardContent />
+    </Suspense>
+  );
+}
