@@ -100,6 +100,21 @@ export function PrelaunchClient({
 
   return (
     <div className="grain-overlay min-h-screen bg-transparent text-espresso">
+      {/* TOP RED ANNOUNCEMENT MARQUEE STRIP */}
+      <div className="overflow-hidden bg-primary py-2 text-bg">
+        <div className="animate-marquee flex items-center gap-10">
+          {Array.from({ length: 12 }).map((_, i) => (
+            <span
+              key={i}
+              className="inline-flex items-center gap-10 text-[11px] font-bold uppercase tracking-[0.2em] whitespace-nowrap"
+            >
+              <span>Free delivery above ₹699</span>
+              <span className="h-1 w-1 rounded-full bg-accent-yellow" aria-hidden="true" />
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* MINIMAL HEADER */}
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-bg/85 backdrop-blur-lg shadow-[0_1px_0_rgba(255,255,255,0.6),0_8px_24px_-20px_rgba(45,24,21,0.2)]">
         <div className="mx-auto flex h-16 sm:h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-12">
@@ -209,61 +224,72 @@ export function PrelaunchClient({
         )}
       </header>
 
-      {/* EDITORIAL HERO — sized to sit cleanly inside 1280x800 */}
+      {/* EDITORIAL HERO — compact copy leaving room for hero image */}
       <section
         id="top"
-        className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 pb-12 pt-8 sm:pt-10 lg:pb-16 lg:pt-10"
+        className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12 pb-8 pt-6 sm:pt-8 lg:pb-14 lg:pt-10"
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-12">
           {/* Left Editorial Column */}
-          <div className="lg:col-span-6 space-y-6">
-            <div className="inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_0_4px_rgba(215,59,58,0.14)]" />
-              <span>Launching January 2027</span>
-              <span className="text-ink/25">·</span>
-              <span>5 Signature Flavours</span>
+          <div className="lg:col-span-6 space-y-4 sm:space-y-5">
+            {/* Reserved clean space at top for mobile hero image */}
+            <div
+              className="lg:hidden min-h-[240px] sm:min-h-[280px] w-full"
+              aria-hidden="true"
+            />
+
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_0_3px_rgba(215,59,58,0.14)]" />
+              <span>Pre-Launch · Jan 2027</span>
             </div>
 
-            <div className="space-y-4">
-              <h1 className="font-display text-5xl sm:text-6xl lg:text-[66px] leading-[0.98] tracking-tight text-espresso">
-                Five bold ways
-                <br />
-                to crunch <span className="text-primary">cleaner.</span>
+            <div className="space-y-2">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[60px] leading-[1.0] tracking-tight text-espresso">
+                Launching <span className="text-primary">soon.</span>
               </h1>
-              <p className="max-w-md text-base leading-relaxed text-muted font-medium">
-                Hand-sorted 5-sutta makhana from Bihar&apos;s lotus ponds. Slow-roasted in rice
-                bran and olive oil — never fried, zero junk.
+              <p className="max-w-sm text-sm sm:text-base leading-relaxed text-muted font-medium">
+                Five bold roasted makhana flavours drop this January.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               {user ? (
-                <Link
-                  href="/account"
-                  className="inline-flex items-center gap-2 rounded-full bg-espresso px-7 py-3.5 text-sm font-semibold text-bg shadow-[0_12px_26px_-10px_rgba(45,24,21,0.55)] transition hover:bg-primary hover:-translate-y-0.5"
-                >
-                  Open My Account
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <>
+                  <a
+                    href="#flavours"
+                    className="inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3 text-xs sm:text-sm font-semibold text-bg shadow-[0_10px_22px_-10px_rgba(45,24,21,0.5)] transition hover:bg-primary hover:-translate-y-0.5"
+                  >
+                    Shop Flavours
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href="#waitlist"
+                    className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/80 px-5 py-3 text-xs sm:text-sm font-semibold text-espresso backdrop-blur-sm transition hover:border-ink/35 hover:bg-white"
+                  >
+                    Vote Next Drop
+                  </a>
+                </>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setAuthOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-full bg-espresso px-7 py-3.5 text-sm font-semibold text-bg shadow-[0_12px_26px_-10px_rgba(45,24,21,0.55)] transition hover:bg-primary hover:-translate-y-0.5"
-                >
-                  Reserve Early Access
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setAuthOpen(true)}
+                    className="inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3 text-xs sm:text-sm font-semibold text-bg shadow-[0_10px_22px_-10px_rgba(45,24,21,0.5)] transition hover:bg-primary hover:-translate-y-0.5"
+                  >
+                    Get Early Access
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                  <a
+                    href="#flavours"
+                    className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/80 px-5 py-3 text-xs sm:text-sm font-semibold text-espresso backdrop-blur-sm transition hover:border-ink/35 hover:bg-white"
+                  >
+                    Preview Flavours
+                  </a>
+                </>
               )}
-              <a
-                href="#flavours"
-                className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-white/80 px-6 py-3.5 text-sm font-semibold text-espresso backdrop-blur-sm transition hover:border-ink/35 hover:bg-white"
-              >
-                Explore Flavours
-              </a>
             </div>
 
-            <div className="border-t border-ink/10 pt-5">
+            <div className="border-t border-ink/10 pt-4">
               <Countdown />
             </div>
           </div>
@@ -664,13 +690,13 @@ export function PrelaunchClient({
 
             <div className="flex flex-wrap items-center gap-6 pt-2">
               {user ? (
-                <Link
-                  href="/account"
+                <a
+                  href="#flavours"
                   className="inline-flex items-center gap-2 rounded-full bg-espresso px-6 py-3.5 text-sm font-semibold text-bg shadow-[0_10px_24px_-8px_rgba(45,24,21,0.45)] transition hover:bg-primary"
                 >
-                  Go to Dashboard
+                  Explore the Lineup
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </a>
               ) : (
                 <button
                   type="button"
