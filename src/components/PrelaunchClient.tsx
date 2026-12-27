@@ -268,8 +268,8 @@ export function PrelaunchClient({
             </div>
           </div>
 
-          {/* Right Floating Pouch — zero box, pure studio depth directly on canvas */}
-          <div className="lg:col-span-6">
+          {/* Right Floating Pouch — desktop only (hidden on mobile view) */}
+          <div className="hidden lg:block lg:col-span-6">
             <div
               onMouseMove={handleStageMove}
               onMouseLeave={resetStageTilt}
