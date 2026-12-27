@@ -9,6 +9,7 @@ import {
   Instagram,
   Mail,
   Menu,
+  ShoppingBag,
   User as UserIcon,
   X,
 } from "lucide-react";
@@ -21,6 +22,8 @@ import { useAuth } from "@/components/AuthContext";
 import { preloadShiprocketFastrr } from "@/lib/fastrrClient";
 import { FastrrCloseButton } from "@/components/FastrrCloseButton";
 import { WavyMarquee } from "@/components/WavyMarquee";
+import { useCart } from "@/components/CartContext";
+import { BagDrawer } from "@/components/BagDrawer";
 
 interface PrelaunchClientProps {
   initialWaitlistCount: number;
@@ -31,6 +34,7 @@ export function PrelaunchClient({
   initialVotes,
 }: PrelaunchClientProps) {
   const { user } = useAuth();
+  const { totalItems, openBag, addItem } = useCart();
   const [heroIndex, setHeroIndex] = useState(0);
   const [votes, setVotes] = useState<Record<string, number>>(initialVotes);
   const [votedSlug, setVotedSlug] = useState<string | null>(null);
@@ -139,6 +143,21 @@ export function PrelaunchClient({
           </nav>
 
           <div className="flex items-center gap-2.5">
+            {/* Bag Icon Button (desktop & mobile) */}
+            <button
+              type="button"
+              onClick={openBag}
+              aria-label="Open your munch box"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 bg-white/85 text-espresso backdrop-blur-sm transition hover:border-ink/35 hover:bg-white"
+            >
+              <ShoppingBag className="h-4 w-4" />
+              {totalItems > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary px-1 text-[10px] font-extrabold text-bg shadow-sm tabular-nums">
+                  {totalItems}
+                </span>
+              )}
+            </button>
+
             {user ? (
               <Link
                 href="/account"
@@ -466,7 +485,20 @@ export function PrelaunchClient({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setModalFlavour(flavour)}
+                    onClick={() =>
+                      addItem(
+                        {
+                          variantId: flavour.variantId,
+                          slug: flavour.slug,
+                          name: flavour.name,
+                          variantLabel: `1 Pouch (${flavour.weight})`,
+                          price: flavour.launchPrice,
+                          image: flavour.image,
+                        },
+                        1,
+                        true
+                      )
+                    }
                     className="inline-flex items-center gap-1 rounded-full bg-espresso px-3.5 py-1.5 text-[11px] font-semibold text-bg transition hover:bg-primary"
                   >
                     Buy Now
@@ -864,6 +896,9 @@ export function PrelaunchClient({
 
       {/* Auth Modal (Supabase + Google Sign-In) */}
       <AuthModal open={authOpen} onClose={() => setAuthOpen(false)} />
+
+      {/* Your Munch Box Bag Drawer */}
+      <BagDrawer />
 
       {/* Always-accessible close button when Shiprocket Fastrr overlay is open */}
       <FastrrCloseButton />

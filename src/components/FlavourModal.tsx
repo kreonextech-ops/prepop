@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, ArrowRight, Loader2, Minus, Plus, ShieldCheck } from "lucide-react";
+import { X, ArrowRight, Minus, Plus, ShieldCheck, ShoppingBag } from "lucide-react";
 import type { Flavour } from "@/data/flavours";
-import { launchShiprocketFastrrCheckout } from "@/lib/fastrrClient";
-import { useAuth } from "@/components/AuthContext";
+import { useCart } from "@/components/CartContext";
 
 interface FlavourModalProps {
   flavour: Flavour | null;
@@ -13,18 +12,15 @@ interface FlavourModalProps {
 }
 
 export function FlavourModal({ flavour, onClose }: FlavourModalProps) {
-  const { user } = useAuth();
+  const { addItem } = useCart();
   const [view, setView] = useState<"pouch" | "front" | "back">("pouch");
   const [packIndex, setPackIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
-  const [buying, setBuying] = useState(false);
-  const [buyError, setBuyError] = useState("");
 
   useEffect(() => {
     setView("pouch");
     setPackIndex(0);
     setQuantity(1);
-    setBuyError("");
   }, [flavour?.slug]);
 
   useEffect(() => {
@@ -56,29 +52,21 @@ export function FlavourModal({ flavour, onClose }: FlavourModalProps) {
       ? flavour.backImage
       : flavour.image;
 
-  async function handleBuyNow() {
+  function handleBuyNow() {
     if (!flavour) return;
-    setBuying(true);
-    setBuyError("");
-    const res = await launchShiprocketFastrrCheckout(
-      [
-        {
-          variantId: selectedPack.variantId,
-          quantity,
-          name: `${flavour.name} — ${selectedPack.label}`,
-          price: selectedPack.price,
-          image_url: flavour.image,
-        },
-      ],
-      user
-        ? { email: user.email, phone: user.phone, name: user.fullName }
-        : undefined,
-      { onBeforeOpen: onClose }
+    addItem(
+      {
+        variantId: selectedPack.variantId,
+        slug: flavour.slug,
+        name: flavour.name,
+        variantLabel: `${selectedPack.label} (${flavour.weight})`,
+        price: selectedPack.price,
+        image: flavour.image,
+      },
+      quantity,
+      true
     );
-    setBuying(false);
-    if (!res.ok && res.error) {
-      setBuyError(res.error);
-    }
+    onClose();
   }
 
   return (
@@ -227,34 +215,21 @@ export function FlavourModal({ flavour, onClose }: FlavourModalProps) {
                 </button>
               </div>
 
-              {/* Shiprocket Fastrr Buy Now button */}
+              {/* Add to Bag / Buy Now button */}
               <button
                 type="button"
                 onClick={handleBuyNow}
-                disabled={buying}
-                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-bg shadow-[0_10px_24px_-10px_rgba(215,59,58,0.55)] transition hover:bg-crimson disabled:opacity-70"
+                className="flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-bg shadow-[0_10px_24px_-10px_rgba(215,59,58,0.55)] transition hover:bg-crimson"
               >
-                {buying ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Opening Fastrr...
-                  </>
-                ) : (
-                  <>
-                    Buy Now · ₹{totalPrice}
-                    <ArrowRight className="h-4 w-4" />
-                  </>
-                )}
+                <ShoppingBag className="h-4 w-4" />
+                Buy Now · ₹{totalPrice}
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
 
-            {buyError && (
-              <p className="text-xs font-semibold text-primary">{buyError}</p>
-            )}
-
             <p className="flex items-center justify-center gap-1.5 text-[11px] font-medium text-muted">
               <ShieldCheck className="h-3.5 w-3.5 text-accent-green" />
-              Express checkout by Shiprocket Fastrr · UPI, Cards &amp; COD
+              Free delivery above ₹699 · Express checkout by Shiprocket Fastrr
             </p>
           </div>
 
